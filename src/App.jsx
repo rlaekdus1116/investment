@@ -7,7 +7,7 @@ import {
 
 /* =========================================================
    머니 서바이벌 2 — 인생 대모험 (생애주기 서바이벌)
-   · 혼자 연습 / 수업 참여(다연쌤 진행) / 다연쌤 화면(비번 991116)
+   · 혼자 연습 / 수업 참여(다연쌤 진행) / 다연쌤 화면(교사 암호)
    · 자산 사고팔기(리밸런싱) · 속보 2개 동시 · 엑셀 저장 · 블랙스완 스케일링
    1 단위 = 10만원 · 1 라운드 = 4년 · 갤탭 가로 2단 레이아웃
    ========================================================= */
@@ -44,7 +44,9 @@ const C = {
   sub: "#79839a", line: "#ebe6f3", ink: "#2a1d04", blue: "#3b7de0",
 };
 const UNIT = 10;
-const ADMIN_PW = "991116";
+/* 교사 암호는 원문 대신 SHA-256 해시로만 저장 (소스 보기로 암호를 알 수 없게) */
+const ADMIN_PW = "6912955d52b4fd17e1fef953665590ebc2cc0da5719d014c1c6648fb1f581cbb";
+async function sha256(v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(v).trim()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 
 /* ====== 직업 ====== */
 const JOBS = [
@@ -1314,7 +1316,7 @@ function AdminGate({ onBack }) {
   const [pw, setPw] = useState("");
   const [err, setErr] = useState(false);
   if (authed) return <AdminView onBack={onBack} />;
-  const submit = () => { if (pw === ADMIN_PW) setAuthed(true); else { setErr(true); setPw(""); } };
+  const submit = async () => { if (await sha256(pw) === ADMIN_PW) setAuthed(true); else { setErr(true); setPw(""); } };
   return (
     <Centered>
       <div style={{ textAlign: "center", width: 300, animation: "pop .3s", position: "relative" }}>
