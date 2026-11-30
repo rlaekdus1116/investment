@@ -2,6 +2,7 @@
   "rules": {
     ".read": false,
     ".write": false,
+    "rooms":   { "$room": { ".read": true, ".write": true, ".validate": "$room.length <= 60" } },
     "game":    { ".read": true, ".write": true },
     "players": { ".read": true, "$p": { ".write": true, ".validate": "$p.length <= 60" } },
     "misc":    { "$k": { ".read": true, ".write": true } }
