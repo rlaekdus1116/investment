@@ -1,0 +1,9 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "game":    { ".read": true, ".write": true },
+    "players": { ".read": true, "$p": { ".write": true, ".validate": "$p.length <= 60" } },
+    "misc":    { "$k": { ".read": true, ".write": true } }
+  }
+}
